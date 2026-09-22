@@ -407,3 +407,13 @@ For deferred-AI architectures (decoupling the AI call from the webhook and runni
 ---
 
 *If you've built LINE bots that hit cold-start timeouts in different bundle shapes — or found dedupe layers I'm missing — I'd be curious to compare notes. Especially around what your `replyToken` p99 looks like in production.*
+
+---
+
+## Reference implementation
+
+```bash
+npx create-line-bot my-bot
+```
+
+[**create-line-bot**](https://github.com/MankhongGarden/create-line-bot) scaffolds a LINE bot on Next.js 16 + Supabase + Vercel with the fast-ack dispatcher/worker split and all four idempotency layers already wired.
