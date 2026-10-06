@@ -308,6 +308,8 @@ When the user sends **3 images in one batch**, LINE delivers them as 3 events in
 
 Fix: retry the INSERT with `seq + 1` until a free slot opens.
 
+> **Correction (2026-10):** don't compute the starting `seq` with `count(*)` per round, as the original version of this guide did. If your code column is unique **globally**, a renamed round or a shared date prefix makes every retry collide, and the loop gives up. Derive it from `max(code)` with the same prefix instead. The full incident and fixed `nextSequence` are in [docs/production-incidents.md](docs/production-incidents.md#1-a-retry-loop-that-hid-a-collision-the-layer-4-bug).
+
 ```ts
 async function insertJobWithSeqRetry(
   round: Round,
@@ -417,3 +419,9 @@ npx create-line-bot my-bot
 ```
 
 [**create-line-bot**](https://github.com/MankhongGarden/create-line-bot) scaffolds a LINE bot on Next.js 16 + Supabase + Vercel with the fast-ack dispatcher/worker split and all four idempotency layers already wired.
+
+---
+
+## More in this series
+
+- [Five ways a production LINE bot failed quietly, and what caught each one](docs/production-incidents.md)
